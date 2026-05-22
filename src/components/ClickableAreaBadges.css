@@ -1,0 +1,42 @@
+/* Camera-badge marker styling — overlay icons on the map */
+
+.cab-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cab-pin {
+  background: #ffffff;
+  border: 2.5px solid #DAAA00; /* UCD gold */
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cab-pin:hover {
+  transform: scale(1.18);
+  background: #fff8e1;
+  box-shadow: 0 4px 12px rgba(0, 40, 85, 0.4);
+}
+
+.cab-pin span {
+  font-size: 13px;
+  line-height: 1;
+  filter: grayscale(0.05);
+}
+
+/* Subtle pulse to draw attention on first render (one cycle) */
+@keyframes cab-pulse {
+  0%   { box-shadow: 0 3px 8px rgba(0,0,0,0.35), 0 0 0 0 rgba(218, 170, 0, 0.6); }
+  70%  { box-shadow: 0 3px 8px rgba(0,0,0,0.35), 0 0 0 14px rgba(218, 170, 0, 0); }
+  100% { box-shadow: 0 3px 8px rgba(0,0,0,0.35), 0 0 0 0 rgba(218, 170, 0, 0); }
+}
+.cab-pin {
+  animation: cab-pulse 2.4s ease-out 1.2s 1;
+}

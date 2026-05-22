@@ -1,0 +1,318 @@
+/* PhotoCarouselModal — UCD-themed photo viewer overlay
+   Colors:
+     UCD Navy   : #002855
+     UCD Gold   : #DAAA00
+     Light bg   : #fff / #f8f9fa
+*/
+
+.pcm-backdrop {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: pcm-fade 0.18s ease-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+@keyframes pcm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.pcm-card {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 960px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  position: relative;
+  animation: pcm-pop 0.2s ease-out;
+}
+@keyframes pcm-pop {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.pcm-close {
+  position: absolute; top: 12px; right: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  font-size: 22px; line-height: 1; cursor: pointer;
+  z-index: 12;
+  color: #333;
+  padding: 0;
+  transition: background 0.15s;
+}
+.pcm-close:hover { background: #f0f0f0; color: #000; }
+
+.pcm-header {
+  padding: 18px 50px 12px 24px;
+  border-bottom: 1px solid #eee;
+}
+.pcm-title { font-size: 19px; font-weight: 700; color: #002855; }
+.pcm-subtitle { font-size: 13px; color: #5b6770; margin-top: 4px; line-height: 1.4; }
+
+.pcm-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #888;
+}
+.pcm-empty-icon { font-size: 56px; margin-bottom: 14px; }
+.pcm-empty-text { font-size: 15px; margin-bottom: 18px; }
+
+.pcm-main {
+  position: relative;
+  background: #1a1a1a;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 320px;
+  max-height: 56vh;
+}
+.pcm-image-wrap {
+  position: relative;
+  cursor: zoom-in;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  min-height: 320px;
+}
+.pcm-img {
+  max-width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.pcm-zoom-hint {
+  position: absolute;
+  bottom: 12px; right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pcm-image-wrap:hover .pcm-zoom-hint { opacity: 1; }
+
+.pcm-nav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 30px; line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  color: #002855;
+  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.pcm-nav:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+.pcm-prev { left: 12px; }
+.pcm-next { right: 12px; }
+
+.pcm-caption {
+  padding: 12px 24px;
+  font-size: 14px; color: #2c3338;
+  background: #f8f9fa;
+  border-bottom: 1px solid #eee;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
+}
+.pcm-caption-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pcm-caption-empty { color: #aaa; font-style: italic; }
+.pcm-counter {
+  font-size: 12px; color: #6b7680;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pcm-thumbs {
+  display: flex; gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  background: #fff;
+  scrollbar-width: thin;
+}
+.pcm-thumbs::-webkit-scrollbar { height: 6px; }
+.pcm-thumbs::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+.pcm-thumbs::-webkit-scrollbar-track { background: transparent; }
+
+.pcm-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 88px; height: 66px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, transform 0.15s;
+  background: #eee;
+}
+.pcm-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pcm-thumb:hover { transform: translateY(-2px); }
+.pcm-thumb.active { border-color: #DAAA00; }
+
+.pcm-thumb-badge {
+  position: absolute; bottom: 3px; left: 3px;
+  background: rgba(0, 40, 85, 0.88);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+}
+
+.pcm-thumb-actions {
+  position: absolute; top: 3px; right: 3px;
+  display: none;
+  gap: 2px;
+}
+.pcm-thumb:hover .pcm-thumb-actions { display: flex; }
+.pcm-thumb-actions button {
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  width: 19px; height: 19px;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s;
+}
+.pcm-thumb-actions button:hover { background: #DAAA00; color: #002855; }
+
+.pcm-footer {
+  padding: 12px 18px;
+  border-top: 1px solid #eee;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pcm-hint {
+  font-size: 11px;
+  color: #8a9298;
+  letter-spacing: 0.3px;
+}
+.pcm-add-btn {
+  background: #002855;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pcm-add-btn:hover { background: #003d7a; }
+.pcm-add-empty { padding: 11px 22px; font-size: 15px; }
+
+/* Fullscreen */
+.pcm-fullscreen {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0, 0, 0, 0.96);
+  display: flex; align-items: center; justify-content: center;
+  cursor: zoom-out;
+  animation: pcm-fade 0.15s ease-out;
+}
+.pcm-fullscreen img {
+  max-width: 96vw;
+  max-height: 96vh;
+  object-fit: contain;
+}
+.pcm-fs-caption {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 14px;
+  background: rgba(0, 0, 0, 0.78);
+  padding: 8px 16px;
+  border-radius: 6px;
+  max-width: 80vw;
+  text-align: center;
+}
+.pcm-fs-close {
+  position: absolute; top: 20px; right: 24px;
+  width: 40px; height: 40px;
+  font-size: 26px;
+  background: rgba(255, 255, 255, 0.94);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  color: #333;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.pcm-fs-close:hover { background: #fff; }
+
+/* Edit caption overlay */
+.pcm-edit-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.pcm-edit-card {
+  background: #fff; border-radius: 10px;
+  padding: 22px 24px;
+  max-width: 440px; width: 100%;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.pcm-edit-title {
+  font-size: 16px; font-weight: 700;
+  color: #002855;
+  margin-bottom: 14px;
+}
+.pcm-edit-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+.pcm-edit-input:focus { border-color: #002855; box-shadow: 0 0 0 2px rgba(0, 40, 85, 0.15); }
+
+.pcm-edit-buttons {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-top: 18px;
+}
+.pcm-btn-secondary, .pcm-btn-primary {
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.pcm-btn-secondary { background: #eee; color: #333; }
+.pcm-btn-primary { background: #002855; color: #fff; }
+.pcm-btn-secondary:hover { background: #ddd; }
+.pcm-btn-primary:hover { background: #003d7a; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pcm-card { max-width: 100%; max-height: 100vh; border-radius: 0; }
+  .pcm-img { max-height: 45vh; }
+  .pcm-thumb { width: 70px; height: 52px; }
+  .pcm-nav { width: 36px; height: 36px; font-size: 24px; }
+  .pcm-header { padding: 14px 50px 10px 16px; }
+  .pcm-title { font-size: 17px; }
+  .pcm-hint { display: none; }
+}
