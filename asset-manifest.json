@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ucdavis-electric-grid-simulator/static/css/main.2ae6feb0.css",
+    "main.js": "/ucdavis-electric-grid-simulator/static/js/main.9a2f1dfd.js",
+    "index.html": "/ucdavis-electric-grid-simulator/index.html",
+    "main.2ae6feb0.css.map": "/ucdavis-electric-grid-simulator/static/css/main.2ae6feb0.css.map",
+    "main.9a2f1dfd.js.map": "/ucdavis-electric-grid-simulator/static/js/main.9a2f1dfd.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2ae6feb0.css",
+    "static/js/main.9a2f1dfd.js"
+  ]
+}
