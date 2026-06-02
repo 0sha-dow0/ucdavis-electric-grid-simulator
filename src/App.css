@@ -548,8 +548,8 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════════════
    Fault GIF — slides in from top-left when a fault is triggered, fades out
-   right as the breaker trips (~1.5s window). Total animation runtime is
-   1500ms; React unmounts the <img> after that, so we don't need a keyframe
+   right as the breaker trips (~4s window). Total animation runtime is
+   4000ms; React unmounts the <img> after that, so we don't need a keyframe
    past the fade-out point.
    ═══════════════════════════════════════════════════════════════════════ */
 .fault-gif {
@@ -565,7 +565,7 @@ body {
   border-radius: 8px;
   box-shadow: 0 8px 32px rgba(213, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.25);
   background: #000;
-  animation: fault-gif-cycle 1500ms ease-in-out forwards;
+  animation: fault-gif-cycle 4000ms ease-in-out forwards;
 }
 
 @keyframes fault-gif-cycle {
@@ -579,7 +579,7 @@ body {
     opacity: 1;
   }
   /* Hold visible while the fault is "active" */
-  72% {
+  85% {
     transform: translate(0, 0) scale(1);
     opacity: 1;
   }

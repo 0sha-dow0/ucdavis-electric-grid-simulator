@@ -22,6 +22,7 @@ import PhotoCarouselModal from './components/PhotoCarouselModal';
 
 const CAMPUS_CENTER = [38.5360, -121.7540];
 const DEFAULT_ZOOM = 16;
+const FAULT_GIF_DURATION_MS = 4000;
 
 // Source marker locations
 const SOLAR   = { label: '13 MW Solar Farm', pos: [38.5215, -121.7442] };
@@ -606,7 +607,7 @@ function App() {
     setTimeout(() => {
       setSt(s => s.faultLocation ? { ...s, tripped: [...s.tripped, s.faultLocation] } : s);
       setFaultGifVisible(false); // GIF fades out as the breaker trips
-    }, 1500);
+    }, FAULT_GIF_DURATION_MS);
     setFaultMode(false);
   }, []);
 
