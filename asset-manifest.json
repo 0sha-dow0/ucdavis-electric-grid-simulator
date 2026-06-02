@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/ucdavis-electric-grid-simulator/static/css/main.2ae6feb0.css",
-    "main.js": "/ucdavis-electric-grid-simulator/static/js/main.9a2f1dfd.js",
+    "main.css": "/ucdavis-electric-grid-simulator/static/css/main.6424c650.css",
+    "main.js": "/ucdavis-electric-grid-simulator/static/js/main.c1e92969.js",
     "index.html": "/ucdavis-electric-grid-simulator/index.html",
-    "main.2ae6feb0.css.map": "/ucdavis-electric-grid-simulator/static/css/main.2ae6feb0.css.map",
-    "main.9a2f1dfd.js.map": "/ucdavis-electric-grid-simulator/static/js/main.9a2f1dfd.js.map"
+    "main.6424c650.css.map": "/ucdavis-electric-grid-simulator/static/css/main.6424c650.css.map",
+    "main.c1e92969.js.map": "/ucdavis-electric-grid-simulator/static/js/main.c1e92969.js.map"
   },
   "entrypoints": [
-    "static/css/main.2ae6feb0.css",
-    "static/js/main.9a2f1dfd.js"
+    "static/css/main.6424c650.css",
+    "static/js/main.c1e92969.js"
   ]
 }
